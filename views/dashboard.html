@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Smart Fitness Planner</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="dashboard-page">
+    <header class="topbar">
+      <div>
+        <a href="/dashboard" class="brand-logo dashboard-brand">
+          <span class="logo-mark" aria-hidden="true"><span></span></span>
+          <span>
+            <strong>Smart Fitness Planner</strong>
+            <small>Train Smart. Stay Consistent.</small>
+          </span>
+        </a>
+        <h1 id="welcomeMessage">Welcome back</h1>
+        <p id="goalMessage" class="subtext topbar-subtext">
+          One clear workout at a time for your 90-day challenge.
+        </p>
+      </div>
+      <div class="topbar-actions">
+        <div class="header-stat-chip">
+          <span class="stat-icon" aria-hidden="true">🔥</span>
+          <div>
+            <small>Streak</small>
+            <strong id="streakCount">0 Days</strong>
+          </div>
+        </div>
+        <div class="header-stat-chip">
+          <span class="stat-icon" aria-hidden="true">🏆</span>
+          <div>
+            <small>Points</small>
+            <strong id="rewardPointsText">0</strong>
+          </div>
+        </div>
+        <a href="/logout" class="secondary-btn">Logout</a>
+      </div>
+    </header>
+
+    <main class="dashboard-grid">
+      <section class="panel daily-command-panel">
+        <div class="daily-command-main">
+          <p class="panel-label">Today's Mission</p>
+          <h2 id="dailyMissionTitle">Your daily mission is loading</h2>
+          <p id="dailyMissionText" class="subtext">
+            Finish today's workout to increase your streak and unlock your next reward.
+          </p>
+
+          <blockquote class="daily-quote">
+            <span>Daily mindset</span>
+            <p id="dailyQuoteText">Discipline turns small actions into visible change.</p>
+          </blockquote>
+
+          <div class="daily-actions">
+            <button id="completeWorkoutBtn" class="primary-btn">Complete Workout</button>
+            <span id="dailyRewardPill" class="calendar-label">+10 points today</span>
+          </div>
+        </div>
+
+        <aside class="daily-progress-card">
+          <div class="panel-header compact-header">
+            <h3>Progress</h3>
+            <span id="progressText">Day 0 of 90</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+          <div class="quick-stats">
+            <div>
+              <span>Day</span>
+              <strong id="currentWeekBadge">Day 1</strong>
+            </div>
+            <div>
+              <span>Rank</span>
+              <strong id="rankBadge">Rookie</strong>
+            </div>
+          </div>
+          <div class="quiet-badge-row">
+            <span id="latestBadgeText">Start Strong</span>
+            <span id="focusBadge">Workout</span>
+          </div>
+          <div class="rank-progress-card">
+            <div class="panel-header compact-header">
+              <span id="nextRankText">Next rank: Bronze Starter</span>
+              <strong id="nextRankPointsText">100 pts</strong>
+            </div>
+            <div class="rank-track">
+              <div id="rankProgressFill" class="rank-progress-fill"></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="panel planner-shell">
+        <div class="tabs" id="plannerTabs">
+          <button class="tab-btn active" type="button" data-tab="workout">Workout</button>
+          <button class="tab-btn" type="button" data-tab="diet">Diet</button>
+          <button class="tab-btn" type="button" data-tab="progress">Progress</button>
+          <button class="tab-btn" type="button" data-tab="profile">Profile</button>
+        </div>
+
+        <div class="tab-panel active" id="workoutTab">
+          <section class="workout-dashboard">
+            <div class="workout-toolbar">
+              <div>
+                <p class="panel-label">Planner</p>
+                <h3>Workout Plan</h3>
+                <p id="resultsCount" class="subtext">Loading your workout plan...</p>
+                <p id="goalHint" class="subtext compact-hint">
+                  You can preview any day and prepare in advance.
+                </p>
+              </div>
+              <div class="compact-day-controls">
+                <button id="prevDayBtn" class="secondary-btn" type="button">Previous</button>
+                <label for="dayPicker">
+                  <span>Day</span>
+                  <input id="dayPicker" type="number" min="1" max="90" value="1" />
+                </label>
+                <button id="nextDayBtn" class="secondary-btn" type="button">Next</button>
+              </div>
+            </div>
+
+            <div class="simple-controls compact-filter-row">
+              <div class="button-group" id="modeFilters">
+                <button class="filter-btn active" data-mode="All">All</button>
+                <button class="filter-btn" data-mode="Home">Home</button>
+                <button class="filter-btn" data-mode="Gym">Gym</button>
+              </div>
+              <div class="button-group" id="levelFilters">
+                <button class="filter-btn active" data-level="All">All</button>
+                <button class="filter-btn" data-level="Beginner">Beginner</button>
+                <button class="filter-btn" data-level="Intermediate">Intermediate</button>
+                <button class="filter-btn" data-level="Advanced">Advanced</button>
+              </div>
+            </div>
+
+            <span id="selectedDayLabel" class="calendar-label compact-day-status">Viewing day 1</span>
+
+            <div id="workoutList" class="workout-focus"></div>
+          </section>
+        </div>
+
+        <div class="tab-panel" id="dietTab">
+          <section class="diet-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-label">Nutrition</p>
+                <h3>Simple diet guidance</h3>
+              </div>
+            </div>
+            <div class="diet-grid">
+              <article class="diet-card">
+                <h4>Veg Option</h4>
+                <p id="vegBreakfast"><strong>Breakfast:</strong> Oats with milk and banana</p>
+                <p id="vegLunch"><strong>Lunch:</strong> Rice, dal, salad, paneer or soy chunks</p>
+                <p id="vegSnack"><strong>Snack:</strong> Roasted chana and fruit</p>
+                <p id="vegDinner"><strong>Dinner:</strong> Roti, mixed vegetables, curd</p>
+              </article>
+              <article class="diet-card">
+                <h4>Non-Veg Option</h4>
+                <p id="nonVegBreakfast"><strong>Breakfast:</strong> Eggs, toast, and milk</p>
+                <p id="nonVegLunch"><strong>Lunch:</strong> Rice, chicken curry, salad</p>
+                <p id="nonVegSnack"><strong>Snack:</strong> Peanut butter sandwich and fruit</p>
+                <p id="nonVegDinner"><strong>Dinner:</strong> Roti, boiled eggs or grilled chicken, vegetables</p>
+              </article>
+            </div>
+            <div class="diet-notes">
+              <article class="note-card">
+                <h4>Simple Rules</h4>
+                <p id="dietRule">
+                  Drink enough water, include protein in each meal, and keep junk food limited.
+                </p>
+              </article>
+              <article class="note-card">
+                <h4>Budget Tip</h4>
+                <p id="dietTip">
+                  Buy eggs, oats, rice, dal, curd, bananas, peanuts, and seasonal vegetables in bulk.
+                </p>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" id="progressTab">
+          <section class="progress-showcase">
+            <div class="summary-grid">
+              <article class="summary-card">
+                <span>Completion</span>
+                <strong id="progressPercentText">0%</strong>
+                <p class="subtext">Your 90-day journey progress.</p>
+              </article>
+              <article class="summary-card">
+                <span>Streak</span>
+                <strong id="progressStreakText">0 Days</strong>
+                <p class="subtext">Keep training daily to grow it.</p>
+              </article>
+              <article class="summary-card">
+                <span>Phase</span>
+                <strong id="phaseText">Beginner</strong>
+                <p class="subtext">Your level across the challenge.</p>
+              </article>
+              <article class="summary-card">
+                <span>Rank</span>
+                <strong id="progressRankText">Rookie</strong>
+                <p class="subtext">Earn points to climb higher.</p>
+              </article>
+            </div>
+
+            <div class="calendar-progress-card">
+              <div class="panel-header">
+                <h3>Challenge Status</h3>
+                <span id="weeklyCompletionText">Next unlocked day: 1</span>
+              </div>
+              <div id="progressWeekDays" class="single-progress-status"></div>
+            </div>
+
+            <div class="progress-insights-grid">
+              <article class="weekly-goal-card">
+                <div class="panel-header compact-header">
+                  <div>
+                    <h3>Weekly Goal</h3>
+                    <p id="weeklyGoalText" class="subtext">Complete 5 workouts this week.</p>
+                  </div>
+                  <strong id="weeklyGoalCount">0 / 5</strong>
+                </div>
+                <div class="weekly-goal-track">
+                  <div id="weeklyGoalFill" class="weekly-goal-fill"></div>
+                </div>
+              </article>
+
+              <article class="heatmap-card">
+                <div class="panel-header compact-header">
+                  <div>
+                    <h3>90-Day Heatmap</h3>
+                    <p class="subtext">Each filled square is a completed challenge day.</p>
+                  </div>
+                </div>
+                <div id="challengeHeatmap" class="challenge-heatmap"></div>
+              </article>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" id="profileTab">
+          <section class="profile-panel">
+            <div class="profile-layout">
+              <form id="profileForm" class="profile-form">
+                <div class="panel-header">
+                  <div>
+                    <p class="panel-label">Profile</p>
+                    <h3>Goal & BMI</h3>
+                    <p class="subtext">Keep your fitness details updated.</p>
+                  </div>
+                </div>
+
+                <label for="profileName">Name</label>
+                <input id="profileName" name="name" type="text" placeholder="Your name" />
+
+                <label for="profileGoal">Goal</label>
+                <select id="profileGoal" name="goal">
+                  <option value="Weight Loss">Weight Loss</option>
+                  <option value="Muscle Gain">Muscle Gain</option>
+                  <option value="Stay Fit">Stay Fit</option>
+                </select>
+
+                <div class="profile-fields">
+                  <div>
+                    <label for="profileAge">Age</label>
+                    <input id="profileAge" name="age" type="number" min="10" max="100" placeholder="18" />
+                  </div>
+                  <div>
+                    <label for="profileHeight">Height cm</label>
+                    <input id="profileHeight" name="heightCm" type="number" min="80" max="250" placeholder="170" />
+                  </div>
+                  <div>
+                    <label for="profileWeight">Weight kg</label>
+                    <input id="profileWeight" name="weightKg" type="number" min="25" max="250" placeholder="70" />
+                  </div>
+                </div>
+
+                <button class="primary-btn" type="submit">Save Profile</button>
+                <p id="profileStatus" class="subtext"></p>
+              </form>
+
+              <aside class="bmi-card">
+                <span>BMI Result</span>
+                <strong id="bmiValue">Add details</strong>
+                <p id="bmiStatus" class="subtext">Your BMI status will appear here after saving height and weight.</p>
+              </aside>
+            </div>
+
+            <div class="photo-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Progress Photos</h3>
+                  <p class="subtext">Add image links weekly to see your journey clearly.</p>
+                </div>
+              </div>
+              <form id="photoForm" class="photo-form">
+                <input id="photoLabel" type="text" placeholder="Week 1 front photo" />
+                <input id="photoUrl" type="url" placeholder="Paste image URL" />
+                <button class="secondary-btn" type="submit">Add Photo</button>
+              </form>
+              <div id="photoGrid" class="photo-grid"></div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <div id="rewardModal" class="reward-modal" aria-hidden="true">
+      <div class="reward-card" role="dialog" aria-labelledby="rewardTitle" aria-modal="true">
+        <button id="closeRewardBtn" class="reward-close" type="button" aria-label="Close reward">x</button>
+        <p class="reward-kicker">Daily Reward Unlocked</p>
+        <h2 id="rewardTitle">Great work today!</h2>
+        <p id="rewardMessage" class="subtext">
+          You showed up today. Come back tomorrow and keep the chain alive.
+        </p>
+        <div class="reward-prize">
+          <span id="rewardBadgeText">Start Strong</span>
+          <strong id="rewardPointsEarnedText">+10 points</strong>
+        </div>
+        <button id="rewardContinueBtn" class="primary-btn" type="button">Keep Going</button>
+      </div>
+    </div>
+
+    <script src="/js/dashboard.js"></script>
+  </body>
+</html>

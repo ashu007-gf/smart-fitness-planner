@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up | Smart Fitness Planner</title>
+    <link rel="stylesheet" href="/css/style.css" />
+  </head>
+  <body class="auth-page">
+    <a href="/" class="auth-home-link brand-logo">
+      <span class="logo-mark" aria-hidden="true"><span></span></span>
+      <span>
+        <strong>Smart Fitness Planner</strong>
+        <small>Train Smart. Stay Consistent.</small>
+      </span>
+    </a>
+    <main class="auth-wrapper">
+      <section class="auth-visual signup-visual">
+        <div class="auth-visual-content">
+          <p class="eyebrow">90-Day Challenge</p>
+          <h2>Start with one day. Build a routine that feels hard to quit.</h2>
+          <div class="auth-highlights">
+            <span>Workout plan</span>
+            <span>Diet guidance</span>
+            <span>BMI profile</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-card">
+        <p class="eyebrow">Create Account</p>
+        <h1>Create your account</h1>
+        <p class="subtext">Choose your goal and unlock your personal dashboard.</p>
+
+        <form action="/signup" method="POST" class="auth-form">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your name" required />
+
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="Enter your email" required />
+
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Create a password"
+            required
+          />
+
+          <label for="goal">Your Fitness Goal</label>
+          <select id="goal" name="goal" required>
+            <option value="">Select your goal</option>
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Muscle Gain">Muscle Gain</option>
+            <option value="Stay Fit">Stay Fit</option>
+          </select>
+
+          <button type="submit" class="primary-btn">Sign Up</button>
+        </form>
+
+        <p class="auth-switch">
+          Already have an account?
+          <a href="/login">Login here</a>
+        </p>
+      </section>
+    </main>
+  </body>
+  </html>
